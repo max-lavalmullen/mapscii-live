@@ -1,8 +1,44 @@
 # MapSCII Live
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+[![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
+[![Homebrew Tap](https://img.shields.io/badge/Homebrew-max--lavalmullen%2Ftap-orange.svg)](https://github.com/max-lavalmullen/homebrew-tap)
+
 > Classic Braille & ASCII terminal world map — hooked up to **live Google Maps, Apple Maps, and OpenStreetMap** data, with a clickable provider dropdown, live place search, and Google Maps-style route distances.
 
 Built on the open-source MIT-licensed [MapSCII](https://github.com/rastapasta/mapscii) renderer by Michael Straßburger, upgraded from its 2016 static tiles to always-fresh live vector geometry plus live Google Maps and Apple Maps place names, search, and directions.
+
+---
+
+## Install
+
+### Homebrew (macOS & Linux)
+```bash
+brew install max-lavalmullen/tap/mapscii-live
+mapscii-live
+```
+*(Or tap first: `brew tap max-lavalmullen/tap && brew install mapscii-live`)*
+
+### npm / npx (Any OS with Node.js >= 18)
+Run instantly without installing:
+```bash
+npx github:max-lavalmullen/mapscii-live
+```
+Or install globally:
+```bash
+npm install -g github:max-lavalmullen/mapscii-live
+mapscii-live
+```
+
+### From Source
+```bash
+git clone https://github.com/max-lavalmullen/mapscii-live.git
+cd mapscii-live
+npm install
+npm start
+```
+
+On first launch, MapSCII Live opens a short CLI setup wizard where you can enter your own Google Maps / Apple Maps credentials (or press Enter to skip and use macOS Native MapKit / OpenStreetMap Live immediately).
 
 ---
 
@@ -15,26 +51,6 @@ Built on the open-source MIT-licensed [MapSCII](https://github.com/rastapasta/ma
   - **OpenStreetMap (Live)** — Always-fresh weekly [OpenFreeMap](https://openfreemap.org/) vector tiles + Nominatim search + OSRM routing with zero API keys.
 - **Google Maps-Style Distance & Directions (`d`)** — Measure driving, walking, transit, or cycling distance & travel time (plus direct great-circle distance) between any origin and destination, with the live route polyline and `A` / `B` pins drawn directly on the Braille map.
 - **Bring Your Own Keys (First-Run CLI Wizard)** — On first launch (or anytime with `--setup` or `Shift+K`), a simple CLI setup saves your personal API keys privately to `~/.config/mapscii-live/config.json` (`chmod 600`). No shared keys are ever bundled.
-
----
-
-## Quick Start
-
-```bash
-git clone https://github.com/max-lavalmullen/mapscii-live.git
-cd mapscii-live
-npm install
-npm start
-```
-
-Or install globally to run `mapscii-live` from anywhere:
-
-```bash
-npm install -g .
-mapscii-live
-```
-
-On first launch, MapSCII Live opens a short CLI setup wizard where you can enter your own Google Maps / Apple Maps credentials (or press Enter to skip and use macOS Native MapKit / OpenStreetMap Live immediately).
 
 ---
 

@@ -3,8 +3,20 @@
   "version": "1.0.0",
   "description": "MapSCII Live — Classic Braille & ASCII terminal world map powered by live Google Maps, Apple Maps, and OpenStreetMap data, with live place names, search, and route distances",
   "main": "main.js",
+  "files": [
+    "main.js",
+    "bin/",
+    "src/",
+    "styles/",
+    "LICENSE",
+    "README.md"
+  ],
   "bin": {
     "mapscii-live": "./bin/mapscii-live.js"
+  },
+  "homepage": "https://github.com/max-lavalmullen/mapscii-live#readme",
+  "bugs": {
+    "url": "https://github.com/max-lavalmullen/mapscii-live/issues"
   },
   "scripts": {
     "start": "node main.js",
