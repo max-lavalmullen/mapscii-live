@@ -1,0 +1,36 @@
+[package]
+name = "mapscii-live"
+version = "2.0.0"
+edition = "2021"
+description = "Classic Braille & ASCII terminal world map powered by live Google Maps, Apple Maps, and OpenStreetMap data"
+license = "MIT"
+repository = "https://github.com/max-lavalmullen/mapscii-live"
+homepage = "https://github.com/max-lavalmullen/mapscii-live"
+keywords = ["mapscii", "map", "terminal", "tui", "braille"]
+categories = ["command-line-utilities", "visualization"]
+
+[[bin]]
+name = "mapscii-live"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.28"
+dirs = "5"
+earcutr = "0.4"
+flate2 = "1"
+p256 = { version = "0.13", features = ["ecdsa", "pkcs8", "pem"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "gzip"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "sync", "time", "process"] }
+unicode-width = "0.2"
+urlencoding = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+opt-level = 3

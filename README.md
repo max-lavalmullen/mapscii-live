@@ -1,32 +1,29 @@
 # MapSCII Live
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
-[![Node.js >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](https://nodejs.org/)
-[![Homebrew Tap](https://img.shields.io/badge/Homebrew-max--lavalmullen%2Ftap-orange.svg)](https://github.com/max-lavalmullen/homebrew-tap)
+[![Written in Rust](https://img.shields.io/badge/Rust-native%20binary-orange.svg)](https://www.rust-lang.org/)
+[![Homebrew Tap](https://img.shields.io/badge/Homebrew-max--lavalmullen%2Ftap-blue.svg)](https://github.com/max-lavalmullen/homebrew-tap)
 
-> Classic Braille & ASCII terminal world map — hooked up to **live Google Maps, Apple Maps, and OpenStreetMap** data, with a clickable provider dropdown, live place search, and Google Maps-style route distances.
+> Blazing-fast **native Rust** Braille & ASCII terminal world map — hooked up to **live Google Maps, Apple Maps, and OpenStreetMap** data, with a clickable provider dropdown, live place search, and Google Maps-style route distances.
 
-Built on the open-source MIT-licensed [MapSCII](https://github.com/rastapasta/mapscii) renderer by Michael Straßburger, upgraded from its 2016 static tiles to always-fresh live vector geometry plus live Google Maps and Apple Maps place names, search, and directions.
+Inspired by the open-source MIT-licensed [MapSCII](https://github.com/rastapasta/mapscii) by Michael Straßburger, completely refactored in **Rust** as a single self-contained native binary with zero runtime dependencies, upgraded from static 2016 tiles to always-fresh live vector geometry plus live Google Maps and Apple Maps place names, search, and directions.
 
 ---
 
 ## Install
 
-### Homebrew (macOS & Linux)
+### Homebrew (macOS & Linux — Recommended)
 ```bash
 brew install max-lavalmullen/tap/mapscii-live
 mapscii-live
 ```
 *(Or tap first: `brew tap max-lavalmullen/tap && brew install mapscii-live`)*
 
-### npm / npx (Any OS with Node.js >= 18)
-Run instantly without installing:
+On Apple Silicon macOS, Homebrew installs the prebuilt native binary directly with zero build dependencies.
+
+### Cargo (Any OS with Rust)
 ```bash
-npx github:max-lavalmullen/mapscii-live
-```
-Or install globally:
-```bash
-npm install -g github:max-lavalmullen/mapscii-live
+cargo install --git https://github.com/max-lavalmullen/mapscii-live
 mapscii-live
 ```
 
@@ -34,8 +31,8 @@ mapscii-live
 ```bash
 git clone https://github.com/max-lavalmullen/mapscii-live.git
 cd mapscii-live
-npm install
-npm start
+cargo build --release
+./target/release/mapscii-live
 ```
 
 On first launch, MapSCII Live opens a short CLI setup wizard where you can enter your own Google Maps / Apple Maps credentials (or press Enter to skip and use macOS Native MapKit / OpenStreetMap Live immediately).
@@ -44,10 +41,11 @@ On first launch, MapSCII Live opens a short CLI setup wizard where you can enter
 
 ## Features
 
+- **Native Rust Performance** — Single self-contained binary with pure-Rust MVT protobuf decoding, `earcutr` polygon triangulation, async Tokio tile loading, and `crossterm` rendering.
 - **Exact Classic MapSCII Look & Feel** — Crisp Unicode Braille & ASCII block rendering, dark & bright themes, mouse drag, scroll-to-cursor zoom, click-to-center, and arrow / Vim (`h j k l`) navigation.
 - **Interactive Provider Dropdown (`p` / `Tab` / click top-right)** — Switch live data providers on the fly right from the top-right dropdown pill:
   - **Google Maps (Live)** — Live place names, neighborhoods, landmarks, search, and traffic-aware route distances via Google Places API (New), Geocoding API, and Routes API.
-  - **Apple Maps (Live)** — Live POIs, search, and directions via **Apple Maps Server API** (cross-platform JWT / `.p8` key) or **Native macOS MapKit** (zero-key on macOS!).
+  - **Apple Maps (Live)** — Live POIs, search, and directions via **Apple Maps Server API** (cross-platform pure-Rust ES256 JWT signing from `.p8` key) or **Native macOS MapKit** (zero-key on macOS!).
   - **OpenStreetMap (Live)** — Always-fresh weekly [OpenFreeMap](https://openfreemap.org/) vector tiles + Nominatim search + OSRM routing with zero API keys.
 - **Google Maps-Style Distance & Directions (`d`)** — Measure driving, walking, transit, or cycling distance & travel time (plus direct great-circle distance) between any origin and destination, with the live route polyline and `A` / `B` pins drawn directly on the Braille map.
 - **Bring Your Own Keys (First-Run CLI Wizard)** — On first launch (or anytime with `--setup` or `Shift+K`), a simple CLI setup saves your personal API keys privately to `~/.config/mapscii-live/config.json` (`chmod 600`). No shared keys are ever bundled.
@@ -116,19 +114,21 @@ mapscii-live [options]
   -p, --provider       Live provider: google | apple | osm
   -t, --theme          Color theme: dark | bright
   -u, --units          Distance units: auto | mi | km
-  -b, --braille        Use Braille rendering (default: true)
+  --ascii              Use ASCII block characters instead of Braille
   -w, --width          Fixed width in columns
-  -h, --height         Fixed height in rows
+  -r, --height         Fixed height in rows
   -H, --headless       Render a single frame without interactive input
   --setup              Run the interactive API key setup wizard
   --no-setup           Skip first-run setup wizard
-  --tileSource         Custom TileJSON URL, {z}/{x}/{y}.pbf template, or .mbtiles path
+  --tile-source        Custom TileJSON URL or {z}/{x}/{y}.pbf template
+  --style              Path to custom Mapbox style JSON file
+  -V, --version        Print version
 ```
 
 ---
 
-## Attribution & License
+## Open Source License
 
 MIT License — see [LICENSE](./LICENSE).
 
-MapSCII Live builds upon the original [MapSCII](https://github.com/rastapasta/mapscii) by Michael Straßburger and contributors, and uses [OpenFreeMap](https://openfreemap.org/) / OpenStreetMap vector tile geometry.
+MapSCII Live is inspired by the original [MapSCII](https://github.com/rastapasta/mapscii) by Michael Straßburger and contributors, and uses [OpenFreeMap](https://openfreemap.org/) / OpenStreetMap vector tile geometry.
