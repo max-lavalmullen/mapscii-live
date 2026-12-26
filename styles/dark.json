@@ -1,0 +1,571 @@
+{
+  "name": "dark",
+  "constants": {
+    "@admin_level_2": "#fff",
+    "@admin_level_2_disputed": "#fff",
+    "@admin_level_2_maritime": "#9bf",
+    "@admin_level_3": "#aac",
+    "@admin_level_3_maritime": "#8af",
+    "@admin_level_4": "#777",
+
+    "@aeroway_fill": "#f0ede9",
+    "@aeroway_runway": "#f0ede9",
+    "@aeroway_taxiway": "#f0ede9",
+
+    "@airport_label": "#aaa",
+
+    "@background": "#000",
+
+    "@bridge_link": "#fea",
+    "@bridge_major_rail": "#bbb",
+    "@bridge_motorway": "#fc8",
+    "@bridge_path_pedestrian": "#cba",
+    "@bridge_secondary_tertiary": "#fea",
+    "@bridge_service_track": "#fff",
+    "@bridge_street": "#fff",
+    "@bridge_trunk_primary": "#fea",
+
+    "@building": "#99b",
+
+    "@country_label": "#ff0",
+    "@state_label": "#dd8",
+
+    "@landuse_cemetery": "#e0e4dd",
+    "@landuse_hospital": "#d9b",
+    "@landuse_national_park": "#594",
+    "@landuse_park": "#7b5",
+    "@landuse_school": "#f0e8f8",
+    "@landuse_wood": "#6a4",
+
+    "@marine_label": "#74aee9",
+
+    "@place_label_city": "#f00",
+    "@place_label_town": "#d33",
+    "@place_label_village": "#c33",
+    "@place_label_other": "#b33",
+
+    "@poi_label_1": "#ff0",
+    "@poi_label_2": "#ee0",
+    "@poi_label_3": "#cc0",
+    "@poi_label_4": "#aa0",
+
+    "@rail_station_label": "#9cf",
+
+    "@road_label": "#987",
+    "@road_link": "#fea",
+    "@road_major_rail": "#bbb",
+    "@road_motorway": "#fc8",
+    "@road_path_pedestrian": "#cba",
+    "@road_secondary_tertiary": "#fea",
+    "@road_service_track": "#fff",
+    "@road_street": "#fff",
+    "@road_trunk_primary": "#fea",
+
+    "@tunnel_motorway": "#ffdaa6",
+    "@tunnel_trunk_primary": "#fff4c6",
+    "@tunnel_secondary_tertiary": "#fff4c6",
+    "@tunnel_street": "#ddd",
+    "@tunnel_major_rail": "#999",
+
+    "@water": "#5f87ff",
+    "@water_label": "#74aee9",
+
+    "@waterway": "#a0c8f0",
+    "@waterway_river": "#a0c8f0",
+    "@waterway_stream_canal": "#a0c8f0"
+  },
+  "layers": [
+    {
+      "type": "background",
+      "id": "background",
+      "paint": {
+        "background-color": "@background"
+      }
+    },
+    {
+      "type": "fill",
+      "id": "park_fill",
+      "source-layer": "park",
+      "paint": {
+        "fill-color": "@landuse_national_park"
+      },
+      "minzoom": 6
+    },
+    {
+      "type": "fill",
+      "id": "landcover_wood",
+      "source-layer": "landcover",
+      "filter": ["in", "class", "wood", "grass"],
+      "paint": {
+        "fill-color": "@landuse_wood"
+      },
+      "minzoom": 9
+    },
+    {
+      "type": "fill",
+      "id": "landuse_park",
+      "source-layer": "landuse",
+      "filter": ["in", "class", "park", "pitch", "playground", "stadium", "zoo", "garden"],
+      "paint": {
+        "fill-color": "@landuse_park"
+      },
+      "minzoom": 10
+    },
+    {
+      "type": "line",
+      "id": "landuse_cemetery",
+      "source-layer": "landuse",
+      "filter": ["==", "class", "cemetery"],
+      "paint": {
+        "line-color": "@landuse_cemetery"
+      },
+      "minzoom": 12
+    },
+    {
+      "type": "line",
+      "id": "landuse_hospital",
+      "source-layer": "landuse",
+      "filter": ["==", "class", "hospital"],
+      "paint": {
+        "line-color": "@landuse_hospital"
+      },
+      "minzoom": 12
+    },
+    {
+      "type": "line",
+      "id": "landuse_school",
+      "source-layer": "landuse",
+      "filter": ["in", "class", "school", "university", "college"],
+      "paint": {
+        "line-color": "@landuse_school"
+      },
+      "minzoom": 12
+    },
+    {
+      "type": "line",
+      "id": "landuse_wood_legacy",
+      "source-layer": "landuse",
+      "filter": ["==", "class", "wood"],
+      "paint": {
+        "line-color": "@landuse_wood"
+      },
+      "minzoom": 10
+    },
+    {
+      "type": "line",
+      "id": "waterway_river",
+      "source-layer": "waterway",
+      "filter": ["==", "class", "river"],
+      "paint": {
+        "line-color": "@waterway_river"
+      }
+    },
+    {
+      "type": "line",
+      "id": "waterway_stream_canal",
+      "source-layer": "waterway",
+      "filter": ["in", "class", "stream", "canal"],
+      "paint": {
+        "line-color": "@waterway_stream_canal"
+      },
+      "minzoom": 10
+    },
+    {
+      "type": "line",
+      "id": "waterway_other",
+      "source-layer": "waterway",
+      "filter": ["!in", "class", "river", "stream", "canal"],
+      "paint": {
+        "line-color": "@waterway"
+      },
+      "minzoom": 12
+    },
+    {
+      "type": "fill",
+      "id": "water",
+      "source-layer": "water",
+      "paint": {
+        "fill-color": "@water"
+      }
+    },
+    {
+      "type": "fill",
+      "id": "aeroway_fill",
+      "source-layer": "aeroway",
+      "filter": ["==", "$type", "Polygon"],
+      "paint": {
+        "fill-color": "@aeroway_fill"
+      },
+      "minzoom": 11
+    },
+    {
+      "type": "line",
+      "id": "aeroway_runway",
+      "source-layer": "aeroway",
+      "filter": ["all", ["==", "$type", "LineString"], ["in", "class", "runway", "taxiway"]],
+      "paint": {
+        "line-color": "@aeroway_runway"
+      },
+      "minzoom": 11
+    },
+    {
+      "type": "line",
+      "id": "building",
+      "source-layer": "building",
+      "paint": {
+        "line-color": "@building"
+      },
+      "minzoom": 13
+    },
+    {
+      "type": "line",
+      "id": "transportation_tunnel_motorway",
+      "source-layer": "transportation",
+      "filter": ["all", ["==", "brunnel", "tunnel"], ["==", "class", "motorway"]],
+      "paint": {
+        "line-color": "@tunnel_motorway"
+      },
+      "minzoom": 8
+    },
+    {
+      "type": "line",
+      "id": "transportation_tunnel_primary",
+      "source-layer": "transportation",
+      "filter": ["all", ["==", "brunnel", "tunnel"], ["in", "class", "trunk", "primary", "secondary", "tertiary"]],
+      "paint": {
+        "line-color": "@tunnel_trunk_primary"
+      },
+      "minzoom": 10
+    },
+    {
+      "type": "line",
+      "id": "transportation_tunnel_rail",
+      "source-layer": "transportation",
+      "filter": ["all", ["==", "brunnel", "tunnel"], ["in", "class", "rail", "transit"]],
+      "paint": {
+        "line-color": "@tunnel_major_rail"
+      },
+      "minzoom": 12
+    },
+    {
+      "type": "line",
+      "id": "transportation_motorway",
+      "source-layer": "transportation",
+      "filter": ["==", "class", "motorway"],
+      "paint": {
+        "line-color": "@road_motorway"
+      },
+      "minzoom": 5
+    },
+    {
+      "type": "line",
+      "id": "transportation_trunk_primary",
+      "source-layer": "transportation",
+      "filter": ["in", "class", "trunk", "primary"],
+      "paint": {
+        "line-color": "@road_trunk_primary"
+      },
+      "minzoom": 7
+    },
+    {
+      "type": "line",
+      "id": "transportation_secondary_tertiary",
+      "source-layer": "transportation",
+      "filter": ["in", "class", "secondary", "tertiary"],
+      "paint": {
+        "line-color": "@road_secondary_tertiary"
+      },
+      "minzoom": 10
+    },
+    {
+      "type": "line",
+      "id": "transportation_minor",
+      "source-layer": "transportation",
+      "filter": ["in", "class", "minor", "street", "street_limited"],
+      "paint": {
+        "line-color": "@road_street"
+      },
+      "minzoom": 12
+    },
+    {
+      "type": "line",
+      "id": "transportation_service",
+      "source-layer": "transportation",
+      "filter": ["in", "class", "service", "track"],
+      "paint": {
+        "line-color": "@road_service_track"
+      },
+      "minzoom": 14
+    },
+    {
+      "type": "line",
+      "id": "transportation_path",
+      "source-layer": "transportation",
+      "filter": ["in", "class", "path", "pedestrian"],
+      "paint": {
+        "line-color": "@road_path_pedestrian"
+      },
+      "minzoom": 14
+    },
+    {
+      "type": "line",
+      "id": "transportation_rail",
+      "source-layer": "transportation",
+      "filter": ["in", "class", "rail", "transit"],
+      "paint": {
+        "line-color": "@road_major_rail"
+      },
+      "minzoom": 10
+    },
+    {
+      "type": "line",
+      "id": "road_legacy_motorway",
+      "source-layer": "road",
+      "filter": ["==", "class", "motorway"],
+      "paint": {
+        "line-color": "@road_motorway"
+      },
+      "minzoom": 5
+    },
+    {
+      "type": "line",
+      "id": "road_legacy_primary",
+      "source-layer": "road",
+      "filter": ["in", "class", "trunk", "primary", "secondary", "tertiary"],
+      "paint": {
+        "line-color": "@road_trunk_primary"
+      }
+    },
+    {
+      "type": "line",
+      "id": "road_legacy_street",
+      "source-layer": "road",
+      "filter": ["in", "class", "street", "street_limited", "service", "track"],
+      "paint": {
+        "line-color": "@road_street"
+      }
+    },
+    {
+      "type": "line",
+      "id": "road_legacy_rail",
+      "source-layer": "road",
+      "filter": ["in", "class", "major_rail", "minor_rail"],
+      "paint": {
+        "line-color": "@road_major_rail"
+      }
+    },
+    {
+      "type": "line",
+      "id": "boundary_country",
+      "source-layer": "boundary",
+      "filter": ["all", ["==", "admin_level", 2], ["!=", "maritime", 1]],
+      "paint": {
+        "line-color": "@admin_level_2"
+      }
+    },
+    {
+      "type": "line",
+      "id": "boundary_country_maritime",
+      "source-layer": "boundary",
+      "filter": ["all", ["==", "admin_level", 2], ["==", "maritime", 1]],
+      "paint": {
+        "line-color": "@admin_level_2_maritime"
+      }
+    },
+    {
+      "type": "line",
+      "id": "boundary_state",
+      "source-layer": "boundary",
+      "filter": ["all", [">=", "admin_level", 3], ["<=", "admin_level", 4], ["!=", "maritime", 1]],
+      "paint": {
+        "line-color": "@admin_level_3"
+      },
+      "minzoom": 3
+    },
+    {
+      "type": "line",
+      "id": "admin_legacy_2",
+      "source-layer": "admin",
+      "filter": ["==", "admin_level", 2],
+      "paint": {
+        "line-color": "@admin_level_2"
+      }
+    },
+    {
+      "type": "line",
+      "id": "admin_legacy_3",
+      "source-layer": "admin",
+      "filter": [">=", "admin_level", 3],
+      "paint": {
+        "line-color": "@admin_level_3"
+      }
+    },
+    {
+      "type": "symbol",
+      "id": "place_country",
+      "source-layer": "place",
+      "filter": ["in", "class", "country", "continent"],
+      "paint": {
+        "text-color": "@country_label"
+      }
+    },
+    {
+      "type": "symbol",
+      "id": "place_state",
+      "source-layer": "place",
+      "filter": ["in", "class", "state", "province"],
+      "paint": {
+        "text-color": "@state_label"
+      },
+      "minzoom": 3,
+      "maxzoom": 9
+    },
+    {
+      "type": "symbol",
+      "id": "place_city",
+      "source-layer": "place",
+      "filter": ["==", "class", "city"],
+      "paint": {
+        "text-color": "@place_label_city"
+      },
+      "minzoom": 3
+    },
+    {
+      "type": "symbol",
+      "id": "place_town",
+      "source-layer": "place",
+      "filter": ["==", "class", "town"],
+      "paint": {
+        "text-color": "@place_label_town"
+      },
+      "minzoom": 8
+    },
+    {
+      "type": "symbol",
+      "id": "place_village",
+      "source-layer": "place",
+      "filter": ["==", "class", "village"],
+      "paint": {
+        "text-color": "@place_label_village"
+      },
+      "minzoom": 10
+    },
+    {
+      "type": "symbol",
+      "id": "place_other",
+      "source-layer": "place",
+      "filter": ["in", "class", "suburb", "quarter", "neighbourhood", "hamlet", "island", "isolated_dwelling"],
+      "paint": {
+        "text-color": "@place_label_other"
+      },
+      "minzoom": 11
+    },
+    {
+      "type": "symbol",
+      "id": "water_name_label",
+      "source-layer": "water_name",
+      "paint": {
+        "text-color": "@water_label"
+      }
+    },
+    {
+      "type": "symbol",
+      "id": "aerodrome_label",
+      "source-layer": "aerodrome_label",
+      "paint": {
+        "text-color": "@airport_label"
+      },
+      "minzoom": 10
+    },
+    {
+      "type": "symbol",
+      "id": "poi_transit",
+      "source-layer": "poi",
+      "filter": ["in", "class", "railway", "bus", "ferry", "aerialway"],
+      "paint": {
+        "text-color": "@rail_station_label"
+      },
+      "minzoom": 13
+    },
+    {
+      "type": "symbol",
+      "id": "poi_major",
+      "source-layer": "poi",
+      "filter": ["<=", "rank", 5],
+      "paint": {
+        "text-color": "@poi_label_1"
+      },
+      "minzoom": 13
+    },
+    {
+      "type": "symbol",
+      "id": "poi_minor",
+      "source-layer": "poi",
+      "filter": [">", "rank", 5],
+      "paint": {
+        "text-color": "@poi_label_3"
+      },
+      "minzoom": 15
+    },
+    {
+      "type": "symbol",
+      "id": "transportation_name_label",
+      "source-layer": "transportation_name",
+      "filter": ["!=", "class", "ferry"],
+      "paint": {
+        "text-color": "@road_label"
+      },
+      "minzoom": 14.5
+    },
+    {
+      "type": "symbol",
+      "id": "country_label_legacy",
+      "source-layer": "country_label",
+      "paint": {
+        "text-color": "@country_label"
+      }
+    },
+    {
+      "type": "symbol",
+      "id": "marine_label_legacy",
+      "source-layer": "marine_label",
+      "paint": {
+        "text-color": "@marine_label"
+      }
+    },
+    {
+      "type": "symbol",
+      "id": "water_label_legacy",
+      "source-layer": "water_label",
+      "paint": {
+        "text-color": "@water_label"
+      }
+    },
+    {
+      "type": "symbol",
+      "id": "place_label_legacy",
+      "source-layer": "place_label",
+      "paint": {
+        "text-color": "@place_label_city"
+      }
+    },
+    {
+      "type": "symbol",
+      "id": "poi_label_legacy",
+      "source-layer": "poi_label",
+      "paint": {
+        "text-color": "@poi_label_1"
+      },
+      "minzoom": 13
+    },
+    {
+      "type": "symbol",
+      "id": "road_label_legacy",
+      "source-layer": "road_label",
+      "paint": {
+        "text-color": "@road_label"
+      },
+      "minzoom": 15
+    }
+  ]
+}
